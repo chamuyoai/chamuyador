@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chamuyador-runner"
+version = "6.0.0"
+description = "Detached evaluation, AWS Strands optimizer, monotonic ratchet, and memory-decay runner for Chamuyo skills."
+requires-python = ">=3.11"
+dependencies = [
+    "strands-agents>=1.70.0",
+    "strands-agents-evals[optimization]>=1.14.0",
+    "botocore[crt]>=1.35",
+    "pydantic>=2.0",
+    "jsonschema>=4.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+bridge = ["starlette>=0.40", "uvicorn>=0.30"]
+mcp = ["mcp>=1.0"]
+
+[project.scripts]
+chamuyador = "chamuyador.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

@@ -1,0 +1,176 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f8f5ef;
+  --surface: #ffffff;
+  --surface-subtle: #f1ece2;
+  --border: #e2d9cb;
+  --border-soft: #ede6da;
+  --ink: #1c1917;
+  --ink-muted: #57534e;
+  --ink-faint: #78716c;
+  --accent: #4338ca;
+  --accent-soft: #eef2ff;
+  --pass: #047857;
+  --pass-soft: #ecfdf5;
+  --warn: #b45309;
+  --warn-soft: #fffbeb;
+  --fail: #be123c;
+  --fail-soft: #fff1f2;
+  --font-display: "Newsreader", Georgia, serif;
+  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root[data-theme="dark"] {
+  --bg: #11110f;
+  --surface: #1a1916;
+  --surface-subtle: #22211d;
+  --border: #323029;
+  --border-soft: #262520;
+  --ink: #ede9df;
+  --ink-muted: #a49e91;
+  --ink-faint: #7e786d;
+  --accent: #60a5fa;
+  --accent-soft: #1a2840;
+  --pass: #2dd4bf;
+  --pass-soft: #132d2b;
+  --warn: #fbbf24;
+  --warn-soft: #312510;
+  --fail: #f87171;
+  --fail-soft: #321816;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea,
+  summary {
+    outline-color: var(--accent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.paper-rule {
+  border-color: var(--border);
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 60;
+  background: var(--ink);
+  color: var(--surface);
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-weight: 500;
+}
+.skip-link:focus {
+  top: 12px;
+}
+
+/* Crisp editorial dialog styling */
+dialog.editorial-dialog {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0;
+  max-width: min(760px, calc(100vw - 24px));
+  max-height: calc(100vh - 36px);
+  width: 100%;
+  margin: auto;
+  box-shadow: 0 24px 64px rgba(15, 14, 12, 0.22);
+}
+dialog.editorial-dialog::backdrop {
+  background: rgba(16, 15, 12, 0.48);
+  backdrop-filter: blur(2px);
+}
+
+/* Subtle sunlit atelier ambient glow for spatial graph canvases (light, luminous, never black) */
+.studio-canvas-bg {
+  background-color: #faf7f1;
+  background-image:
+    radial-gradient(at 12% 18%, rgba(254, 215, 170, 0.34) 0px, transparent 52%),
+    radial-gradient(at 88% 15%, rgba(199, 210, 254, 0.35) 0px, transparent 50%),
+    radial-gradient(at 52% 92%, rgba(167, 243, 208, 0.28) 0px, transparent 54%);
+}
+
+:root[data-theme="dark"] .studio-canvas-bg {
+  background-color: #161512;
+  background-image:
+    radial-gradient(at 14% 18%, rgba(99, 102, 241, 0.14) 0px, transparent 52%),
+    radial-gradient(at 85% 80%, rgba(16, 185, 129, 0.12) 0px, transparent 52%);
+}
+
+.react-flow__controls {
+  box-shadow: 0 8px 24px -8px rgba(45, 34, 22, 0.14) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 10px !important;
+  overflow: hidden;
+}
+
+.react-flow__controls-button {
+  background: var(--surface) !important;
+  border-bottom: 1px solid var(--border-soft) !important;
+  color: var(--ink) !important;
+}
+
+.react-flow__controls-button:hover {
+  background: var(--surface-subtle) !important;
+}
+
+.archival-grid {
+  background-image: linear-gradient(to right, var(--border-soft) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border-soft) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.motion-fade {
+  animation: fadeSlide 180ms ease-out;
+}
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

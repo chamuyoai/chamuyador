@@ -1,0 +1,49 @@
+{
+  "schema": "chamuyador.detached_experiment.v1",
+  "experiment_id": "det-deslopify-42-20261219082454",
+  "created_at": "2026-12-19T08:24:54.660830+00:00",
+  "origin_host": "detached-spec",
+  "target_runtime": "bedrock-ergo-us-east-1",
+  "model_policy": {
+    "provider": "amazon-bedrock",
+    "family": "Amazon Ergo 1.0",
+    "architecture": "1.1T MoE (55B active)",
+    "context_window": 1000000,
+    "max_output_tokens": 131072,
+    "default_model_id": "us.amazon.ergo-1.0",
+    "allowed_profiles": [
+      "us.amazon.ergo-1.0",
+      "global.amazon.ergo-1.0"
+    ],
+    "default_region": "us-east-1",
+    "iam_actions": [
+      "bedrock:InvokeModel",
+      "bedrock:InvokeModelWithResponseStream"
+    ],
+    "model_id": "us.amazon.ergo-1.0",
+    "region": "us-east-1"
+  },
+  "skill": "deslopify",
+  "optimizer": {
+    "engine": "strands_evals.optimization.Optimizer",
+    "search_strategy": "tpe",
+    "objective_mode": "pareto",
+    "bayes_bench": true,
+    "live_bedrock_ergo": false,
+    "max_rollouts": 124,
+    "max_iterations": 4,
+    "seed": 42,
+    "split": {
+      "train": 0.5,
+      "validation": 0.25,
+      "test": 0.25
+    }
+  },
+  "waves": {
+    "wave_0_decay": true,
+    "wave_0_drift": true,
+    "wave_3_ratchet": true
+  },
+  "notes": "",
+  "spec_sha256": "1bdfb6135d3e523006e0a44b4695c426e80ee950ac26cf9a294e006a49bf51f4"
+}

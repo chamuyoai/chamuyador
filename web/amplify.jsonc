@@ -1,0 +1,21 @@
+{
+  "name": "chamuyador",
+  "env": {
+    "production": {}
+  },
+  "deploy": {
+    "install": "npm ci",
+    "build": "npx @aws-amplifygen3/adapter-nodejs build --entrypoint server-dist/index.js --route /api --static-dir dist",
+    "output_directory": ".amplify"
+  },
+  "spa_fallback": "/index.html",
+  "backend": {
+    "auth": {
+      "appName": "Chamuyador",
+      "emailAndPassword": {
+        "enabled": true,
+        "minPasswordLength": 10
+      }
+    }
+  }
+}

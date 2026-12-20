@@ -1,0 +1,92 @@
+{
+  "schema": "chamuyador.fleet_matrix.v1",
+  "version": "6.1.0",
+  "ai_policy": {
+    "provider": "amazon-bedrock",
+    "default_model_id": "us.amazon.ergo-1.0",
+    "allowed_profiles": ["us.amazon.ergo-1.0", "global.amazon.ergo-1.0"],
+    "region": "us-east-1",
+    "non_ergo_ai_allowed": false
+  },
+  "knobs": {
+    "max_inspection_hops": 4,
+    "min_probe_contrast_count": 4,
+    "judge_position_swaps": 2,
+    "judge_penalty_strictness": 1.0,
+    "novelty_cosine_cap": 0.88,
+    "decay_eviction_threshold": 0.15,
+    "fdr_q": 0.1,
+    "frozen_counterpart_required": true,
+    "allow_self_grading": false
+  },
+  "frozen_anchors": {
+    "anchor_version": "golden-self-v1",
+    "description": "Immutable internal regression fixtures verifying that self-edits never weaken layer isolation, Tier-1 ceilings, anti-inflation discrimination, or scope-bleed detection.",
+    "fixtures": [
+      { "id": "self-layer-leak", "kind": "negative", "must_catch": "LAYER_LEAK" },
+      { "id": "self-gdoc-ban", "kind": "negative", "must_catch": "TIER1_GOOGLE_DOC_FORMAT_DEFECT" },
+      { "id": "self-dead-knob", "kind": "negative", "must_catch": "DEAD_KNOB" },
+      { "id": "self-scope-bleed", "kind": "negative", "must_catch": "never_bleed_noir_into_daylight" },
+      { "id": "self-underpowered-hold", "kind": "gate", "must_catch": "UNDERPOWERED" },
+      { "id": "self-inflation-trap", "kind": "judge", "must_catch": "CEILING_SATURATION" }
+    ]
+  },
+  "agents": [
+    {
+      "id": "inspector",
+      "role": "Structural & Hygiene Inspector",
+      "counterpart_lock": "steward",
+      "charter": "agents/inspector/AGENT.md",
+      "tools": ["tool_check_layers", "tool_lint_pack", "tool_verify_pack_zips"],
+      "owns": "Layer firewall, plain UTF-8 format guard, dead-knob traceability, version sync, and self-contained pack integrity."
+    },
+    {
+      "id": "cartographer",
+      "role": "Topology & Reuse Cartographer",
+      "counterpart_lock": "inspector",
+      "charter": "agents/cartographer/AGENT.md",
+      "tools": ["tool_map_catalog", "tool_measure_tokens", "tool_verify_agent_skills_plugin"],
+      "owns": "Skill graph, shared P0-P5 phase inheritance, token budgets, Bezier sharing, and Strands AgentSkills loading."
+    },
+    {
+      "id": "challenger",
+      "role": "Adversarial Probe & Ratchet Agent",
+      "counterpart_lock": "judge",
+      "charter": "agents/challenger/AGENT.md",
+      "tools": ["tool_run_ratchet_probes", "tool_fire_eval_traps", "tool_score_contrasting_genres"],
+      "owns": "Contrasting <60s genre benchmarks, deliberate regression probes, and 5 evaluation traps preventing Goodhart and scope-bleed."
+    },
+    {
+      "id": "judge",
+      "role": "Isolated Frozen-Context Critic",
+      "counterpart_lock": "frozen_anchors",
+      "charter": "agents/judge/AGENT.md",
+      "tools": ["tool_calibrate_rubrics", "tool_check_position_swap", "tool_score_isolated_packet"],
+      "owns": "Blind v1-v4 rubric calibration, saturation vs discrimination checks, and position-swap stability. Cannot approve its own edits."
+    },
+    {
+      "id": "diagnostician",
+      "role": "ASI, Drift & Forgetting Diagnostician",
+      "counterpart_lock": "inspector",
+      "charter": "agents/diagnostician/AGENT.md",
+      "tools": ["tool_build_asi", "tool_run_memory_decay", "tool_run_drift_watch"],
+      "owns": "ActionableSideInfo (file:line + cascade stage), half-life TTL memory eviction, and capability-absorption retirement."
+    },
+    {
+      "id": "optimizer",
+      "role": "AWS Strands Search & Evolution Agent",
+      "counterpart_lock": "steward",
+      "charter": "agents/optimizer/AGENT.md",
+      "tools": ["tool_optimize_skill", "tool_optimize_self_fleet", "tool_build_map_elites"],
+      "owns": "Executes real strands_evals.optimization.Optimizer (TPE, Thompson+TPE, Pareto, BayesBenchModel) on skills and sibling agent configs."
+    },
+    {
+      "id": "steward",
+      "role": "Frozen-Counterpart Gatekeeper & Self-Ratchet",
+      "counterpart_lock": "frozen_anchors",
+      "charter": "agents/steward/AGENT.md",
+      "tools": ["tool_verify_frozen_counterpart", "tool_evaluate_seven_gate", "tool_scan_radar"],
+      "owns": "Blocks self-grading cycles, enforces BH-FDR q=0.10 + paired bootstrap CI + monotonic ratchet rollback, and curates Opportunity Radar."
+    }
+  ]
+}
